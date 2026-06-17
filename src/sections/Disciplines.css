@@ -1,0 +1,172 @@
+/* ============================================================
+   DISCIPLINES SECTION
+   ============================================================ */
+.disciplines {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+}
+
+.disciplines-header {
+  margin-bottom: 40px;
+}
+
+.disciplines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.discipline-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16/10;
+  min-height: 180px;
+}
+
+.discipline-card:nth-child(1),
+.discipline-card:nth-child(2) {
+  grid-column: span 1;
+}
+
+.discipline-card:last-child:nth-child(odd) {
+  grid-column: span 3;
+  aspect-ratio: 3/1;
+}
+
+.discipline-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.discipline-card:hover .discipline-bg {
+  transform: scale(1.08);
+}
+
+.discipline-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.92) 0%,
+    rgba(0,0,0,0.4) 50%,
+    rgba(0,0,0,0.1) 100%
+  );
+  transition: background var(--transition-base);
+}
+
+.discipline-card:hover .discipline-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.96) 0%,
+    rgba(220,38,38,0.1) 50%,
+    rgba(0,0,0,0.2) 100%
+  );
+}
+
+.discipline-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+}
+
+.discipline-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-red-bright);
+  margin-bottom: 6px;
+}
+
+.discipline-name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.discipline-desc {
+  font-size: 12px;
+  color: var(--color-white-40);
+  max-width: 300px;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-base);
+}
+
+.discipline-card:hover .discipline-desc {
+  max-height: 60px;
+}
+
+.discipline-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: rgba(220,38,38,0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all var(--transition-base);
+}
+
+.discipline-card:hover .discipline-arrow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Placeholder visuals */
+.discipline-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.discipline-emoji {
+  font-size: 56px;
+  opacity: 0.15;
+}
+
+@media (max-width: 1024px) {
+  .disciplines-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .discipline-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .disciplines-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .discipline-card:last-child:nth-child(odd) {
+    grid-column: span 1;
+    aspect-ratio: 16/10;
+  }
+
+  .discipline-card {
+    aspect-ratio: 16/10;
+    min-height: 160px;
+  }
+}
